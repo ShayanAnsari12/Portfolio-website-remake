@@ -1,0 +1,1186 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - James Adams</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #2B2D3A;
+      color: #FFFFFF;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: #282833;
+      z-index: -1;
+    }
+
+    .main-wrapper {
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 80px;
+    }
+
+    /* NAVBAR */
+    nav {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 80px;
+      position: sticky;
+      top: 0;
+      background: #2B2D3A;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-dot {
+      width: 12px;
+      height: 12px;
+      background: #F4C430;
+      border-radius: 50%;
+    }
+
+    .logo-text {
+      font-size: 20px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 50px;
+      list-style: none;
+    }
+
+    .nav-menu li a {
+      text-decoration: none;
+      color: #B5B8CC;
+      font-size: 15px;
+      font-weight: 400;
+      transition: color 0.3s;
+    }
+
+    .nav-menu li a.active {
+      color: #FFFFFF;
+      font-weight: 500;
+    }
+
+    .nav-menu li a:hover {
+      color: #FFFFFF;
+    }
+
+    .nav-icons {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+    }
+
+    .nav-icons svg {
+      width: 20px;
+      height: 20px;
+      fill: #B5B8CC;
+      cursor: pointer;
+      transition: fill 0.3s;
+    }
+
+    .nav-icons svg:hover {
+      fill: #FFFFFF;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      padding: 80px 80px 120px 80px;
+      gap: 100px;
+    }
+
+    .hero-left {
+      flex: 0 0 45%;
+    }
+
+    .hero-greeting {
+      font-size: 18px;
+      color: #B5B8CC;
+      margin-bottom: 15px;
+      font-weight: 300;
+    }
+
+    .hero-name {
+      font-size: 64px;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      color: #FFFFFF;
+    }
+
+    .hero-line {
+      width: 60px;
+      height: 3px;
+      background: #F4C430;
+      margin-bottom: 25px;
+    }
+
+    .hero-description {
+      font-size: 16px;
+      color: #B5B8CC;
+      line-height: 1.8;
+      max-width: 480px;
+    }
+
+    .hero-right {
+      flex: 0 0 55%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .hero-image-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      margin-left: -60px;
+    }
+
+    .hero-circle {
+      width: 475px;
+      height: 475px;
+      background: #2D2D39;
+      border-radius: 50%;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      margin-left: -40px;
+    }
+
+    .hero-portrait {
+      position: absolute;
+      bottom: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 320px;
+      height: 500px;
+      border-radius: 200px 200px 20px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .hero-services {
+      max-width: 200px;
+    }
+
+    .hero-services-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #FFFFFF;
+    }
+
+    .hero-services-text {
+      font-size: 13px;
+      color: #B5B8CC;
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+
+    .hero-services-link {
+      font-size: 13px;
+      color: #F4C430;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 20px;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-icon {
+      width: 36px;
+      height: 36px;
+      background: #F4C430;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .social-icon:hover {
+      transform: translateY(-3px);
+    }
+
+    .social-icon svg {
+      width: 16px;
+      height: 16px;
+      fill: #2B2D3A;
+    }
+
+    /* BRANDS STRIP */
+    .brands {
+      margin: -60px 80px 60px 80px;
+      background: #353849;
+      border-radius: 20px;
+      padding: 40px 60px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      gap: 40px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .brand-card {
+      background: #2B2D3A;
+      border-radius: 12px;
+      padding: 20px 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .brand-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .brand-card svg {
+      height: 30px;
+      fill: #B5B8CC;
+    }
+
+    /* SERVICES SECTION */
+    .services {
+      padding: 100px 80px;
+      display: flex;
+      gap: 100px;
+      align-items: flex-start;
+      background: #282833;
+    }
+
+    .services-left {
+      flex: 0 0 45%;
+    }
+
+    .services-heading {
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 25px;
+      color: #FFFFFF;
+    }
+
+    .services-description {
+      font-size: 15px;
+      color: #B5B8CC;
+      line-height: 1.8;
+      margin-bottom: 50px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 35px;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-number {
+      font-size: 36px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 5px;
+    }
+
+    .stat-number.accent {
+      color: #F4C430;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: #B5B8CC;
+    }
+
+    .services-right {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .service-card {
+      background: #353849;
+      border-radius: 16px;
+      padding: 28px 30px;
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(244, 196, 48, 0.15);
+    }
+
+    .service-thumbnail {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #4A4D62 0%, #353849 100%);
+      border-radius: 10px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .service-info {
+      flex: 1;
+    }
+
+    .service-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin-bottom: 5px;
+    }
+
+    .service-count {
+      font-size: 13px;
+      color: #B5B8CC;
+    }
+
+    .service-arrow {
+      width: 40px;
+      height: 40px;
+      background: #F4C430;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.3s;
+    }
+
+    .service-card:hover .service-arrow {
+      transform: translateX(5px);
+    }
+
+    .service-arrow svg {
+      width: 18px;
+      height: 18px;
+      fill: #2B2D3A;
+    }
+
+    /* ABOUT SECTION */
+    .about {
+      padding: 100px 80px;
+      display: flex;
+      gap: 100px;
+      align-items: center;
+      background: #2B2D3A;
+    }
+
+    .about-left {
+      flex: 0 0 45%;
+    }
+
+    .about-image {
+      width: 100%;
+      max-width: 500px;
+      height: 600px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-right {
+      flex: 1;
+    }
+
+    .about-label {
+      font-size: 14px;
+      color: #F4C430;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+    }
+
+    .about-heading {
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 25px;
+      color: #FFFFFF;
+    }
+
+    .about-description {
+      font-size: 15px;
+      color: #B5B8CC;
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+
+    .about-skills {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .skill-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .skill-icon {
+      width: 24px;
+      height: 24px;
+      background: #F4C430;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .skill-icon svg {
+      width: 12px;
+      height: 12px;
+      fill: #2B2D3A;
+    }
+
+    .skill-text {
+      font-size: 15px;
+      color: #FFFFFF;
+      font-weight: 500;
+    }
+
+    .about-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+      background: #F4C430;
+      color: #2B2D3A;
+      padding: 16px 35px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .about-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(244, 196, 48, 0.3);
+    }
+
+    .about-cta svg {
+      width: 18px;
+      height: 18px;
+      fill: #2B2D3A;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #1F1F29;
+      padding: 60px 80px 30px 80px;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 50px;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .footer-logo-dot {
+      width: 12px;
+      height: 12px;
+      background: #F4C430;
+      border-radius: 50%;
+    }
+
+    .footer-logo-text {
+      font-size: 24px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .footer-description {
+      font-size: 14px;
+      color: #B5B8CC;
+      line-height: 1.8;
+      max-width: 300px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .footer-social-icon {
+      width: 36px;
+      height: 36px;
+      background: #2B2D3A;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .footer-social-icon:hover {
+      background: #F4C430;
+    }
+
+    .footer-social-icon svg {
+      width: 16px;
+      height: 16px;
+      fill: #B5B8CC;
+      transition: fill 0.3s;
+    }
+
+    .footer-social-icon:hover svg {
+      fill: #2B2D3A;
+    }
+
+    .footer-column {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .footer-column-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-link {
+      font-size: 14px;
+      color: #B5B8CC;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-link:hover {
+      color: #F4C430;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #2B2D3A;
+      padding-top: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-copyright {
+      font-size: 14px;
+      color: #B5B8CC;
+    }
+
+    .footer-links-bottom {
+      display: flex;
+      gap: 30px;
+    }
+
+    .footer-link-bottom {
+      font-size: 14px;
+      color: #B5B8CC;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-link-bottom:hover {
+      color: #F4C430;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .container, nav, .hero, .brands, .services, .about, footer {
+        padding-left: 40px;
+        padding-right: 40px;
+      }
+
+      .hero {
+        flex-direction: column;
+        gap: 60px;
+      }
+
+      .hero-left, .hero-right {
+        flex: 1 1 100%;
+      }
+
+      .services, .about {
+        flex-direction: column;
+        gap: 60px;
+      }
+
+      .services-left, .about-left {
+        flex: 1 1 100%;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container, nav, .hero, .brands, .services, .about, footer {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .nav-menu {
+        display: none;
+      }
+
+      .hero-name {
+        font-size: 48px;
+      }
+
+      .brands {
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      .stats-grid, .about-skills {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-image-container {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+      }
+
+      .footer-links-bottom {
+        flex-direction: column;
+        gap: 15px;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="main-wrapper"><!-- NAVBAR -->
+   <nav>
+    <div class="logo">
+     <div class="logo-dot"></div><span class="logo-text">Adams</span>
+    </div>
+    <ul class="nav-menu">
+     <li><a href="#home" class="active">Home</a></li>
+     <li><a href="#portfolio">Portfolio</a></li>
+     <li><a href="#testimonial">Testimonial</a></li>
+     <li><a href="#about">About</a></li>
+    </ul>
+    <div class="nav-icons">
+     <svg viewbox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+     </svg>
+     <svg viewbox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+     </svg>
+     <svg viewbox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2z" />
+     </svg>
+    </div>
+   </nav><!-- HERO SECTION -->
+   <section class="hero" id="home">
+    <div class="hero-left">
+     <p class="hero-greeting" id="hero-greeting">I'm</p>
+     <h1 class="hero-name" id="hero-name">James Adams</h1>
+     <div class="hero-line"></div>
+     <p class="hero-description" id="hero-description">Creative designer &amp; developer specializing in building exceptional digital experiences. Passionate about crafting beautiful, functional interfaces that users love.</p>
+    </div>
+    <div class="hero-right">
+     <div class="hero-image-container">
+      <div class="hero-circle">
+       <div class="hero-portrait"><img src="https://i.ibb.co/rLJ4qZM/imageeee.png" alt="James Adams" onerror="this.style.display='none'; this.parentElement.innerHTML='👤'; this.parentElement.style.fontSize='80px'; this.parentElement.style.color='#F4C430';">
+       </div>
+      </div>
+      <div class="hero-services">
+       <h3 class="hero-services-title">Services</h3>
+       <p class="hero-services-text">UI/UX Design, Web Development, Mobile Apps</p><a href="#services" class="hero-services-link">show more →</a>
+       <div class="social-icons">
+        <div class="social-icon">
+         <svg viewbox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+         </svg>
+        </div>
+        <div class="social-icon">
+         <svg viewbox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
+         </svg>
+        </div>
+        <div class="social-icon">
+         <svg viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+         </svg>
+        </div>
+        <div class="social-icon">
+         <svg viewbox="0 0 24 24"><path d="M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z" />
+         </svg>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- BRANDS STRIP -->
+   <div class="brands"><a href="https://www.meta.com" target="_blank" rel="noopener noreferrer" class="brand-card"> <img src="https://i.ibb.co/27RdpXL1/meta.png" alt="Meta" style="height: 35px; object-fit: contain;" onerror="this.style.display='none';"> </a> <a href="https://www.google.com" target="_blank" rel="noopener noreferrer" class="brand-card"> <img src="https://i.ibb.co/Kx1pmSz9/google.png" alt="Google" style="height: 35px; object-fit: contain;" onerror="this.style.display='none';"> </a> <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="brand-card"> <img src="https://i.ibb.co/MkQGHfyH/linkedin.png" alt="LinkedIn" style="height: 35px; object-fit: contain;" onerror="this.style.display='none';"> </a> <a href="https://www.slack.com" target="_blank" rel="noopener noreferrer" class="brand-card"> <img src="https://i.ibb.co/kVQ2P4pS/slack.png" alt="Slack" style="height: 35px; object-fit: contain;" onerror="this.style.display='none';"> </a>
+   </div><!-- SERVICES SECTION -->
+   <section class="services" id="services">
+    <div class="services-left">
+     <h2 class="services-heading" id="services-heading">What Can I Do For Your Needs</h2>
+     <p class="services-description" id="services-description">Delivering comprehensive digital solutions from concept to launch, combining creativity with technical expertise to exceed expectations.</p>
+     <div class="stats-grid">
+      <div class="stat-item">
+       <div class="stat-number accent">
+        250+
+       </div>
+       <div class="stat-label">
+        Project Completed
+       </div>
+      </div>
+      <div class="stat-item">
+       <div class="stat-number">
+        100+
+       </div>
+       <div class="stat-label">
+        Community Network
+       </div>
+      </div>
+      <div class="stat-item">
+       <div class="stat-number">
+        30+
+       </div>
+       <div class="stat-label">
+        Years Experience
+       </div>
+      </div>
+      <div class="stat-item">
+       <div class="stat-number">
+        10+
+       </div>
+       <div class="stat-label">
+        Awards Achieved
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="services-right">
+     <div class="service-card">
+      <div class="service-thumbnail">
+       🎨
+      </div>
+      <div class="service-info">
+       <div class="service-title">
+        UI/UX Design
+       </div>
+       <div class="service-count">
+        117 Project
+       </div>
+      </div>
+      <div class="service-arrow">
+       <svg viewbox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z" />
+       </svg>
+      </div>
+     </div>
+     <div class="service-card">
+      <div class="service-thumbnail">
+       💻
+      </div>
+      <div class="service-info">
+       <div class="service-title">
+        Front End Develop
+       </div>
+       <div class="service-count">
+        84 Project
+       </div>
+      </div>
+      <div class="service-arrow">
+       <svg viewbox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z" />
+       </svg>
+      </div>
+     </div>
+     <div class="service-card">
+      <div class="service-thumbnail">
+       📱
+      </div>
+      <div class="service-info">
+       <div class="service-title">
+        Mobile App Develop
+       </div>
+       <div class="service-count">
+        32 Project
+       </div>
+      </div>
+      <div class="service-arrow">
+       <svg viewbox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z" />
+       </svg>
+      </div>
+     </div>
+    </div>
+   </section><!-- ABOUT SECTION -->
+   <section class="about" id="about">
+    <div class="about-left">
+     <div class="about-image"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&amp;h=800&amp;fit=crop" alt="About James Adams" onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;background:linear-gradient(135deg, #4A4D62 0%, #353849 100%);display:flex;align-items:center;justify-content:center;font-size:80px;\'>👨‍💼</div>';">
+     </div>
+    </div>
+    <div class="about-right">
+     <div class="about-label">
+      ABOUT ME
+     </div>
+     <h2 class="about-heading" id="about-heading">Crafting Digital Experiences with Passion</h2>
+     <p class="about-description" id="about-description">With over a decade of experience in design and development, I've helped brands and businesses create meaningful digital experiences. My approach combines aesthetic excellence with functional precision, ensuring every project exceeds expectations.</p>
+     <div class="about-skills">
+      <div class="skill-item">
+       <div class="skill-icon">
+        <svg viewbox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z" />
+        </svg>
+       </div><span class="skill-text">UI/UX Design</span>
+      </div>
+      <div class="skill-item">
+       <div class="skill-icon">
+        <svg viewbox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z" />
+        </svg>
+       </div><span class="skill-text">Web Development</span>
+      </div>
+      <div class="skill-item">
+       <div class="skill-icon">
+        <svg viewbox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z" />
+        </svg>
+       </div><span class="skill-text">Mobile Apps</span>
+      </div>
+      <div class="skill-item">
+       <div class="skill-icon">
+        <svg viewbox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z" />
+        </svg>
+       </div><span class="skill-text">Brand Strategy</span>
+      </div>
+     </div><a href="#contact" class="about-cta"> Get in Touch 
+      <svg viewbox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z" />
+      </svg></a>
+    </div>
+   </section><!-- FOOTER -->
+   <footer>
+    <div class="footer-content">
+     <div class="footer-brand">
+      <div class="footer-logo">
+       <div class="footer-logo-dot"></div><span class="footer-logo-text">Adams</span>
+      </div>
+      <p class="footer-description">Creating exceptional digital experiences that blend creativity with functionality. Let's build something amazing together.</p>
+      <div class="footer-social">
+       <div class="footer-social-icon">
+        <svg viewbox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+        </svg>
+       </div>
+       <div class="footer-social-icon">
+        <svg viewbox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
+        </svg>
+       </div>
+       <div class="footer-social-icon">
+        <svg viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+        </svg>
+       </div>
+       <div class="footer-social-icon">
+        <svg viewbox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+        </svg>
+       </div>
+      </div>
+     </div>
+     <div class="footer-column">
+      <h3 class="footer-column-title">Quick Links</h3>
+      <div class="footer-links"><a href="#home" class="footer-link">Home</a> <a href="#about" class="footer-link">About</a> <a href="#services" class="footer-link">Services</a> <a href="#portfolio" class="footer-link">Portfolio</a> <a href="#contact" class="footer-link">Contact</a>
+      </div>
+     </div>
+     <div class="footer-column">
+      <h3 class="footer-column-title">Services</h3>
+      <div class="footer-links"><a href="#" class="footer-link">UI/UX Design</a> <a href="#" class="footer-link">Web Development</a> <a href="#" class="footer-link">Mobile Apps</a> <a href="#" class="footer-link">Brand Strategy</a> <a href="#" class="footer-link">Consulting</a>
+      </div>
+     </div>
+     <div class="footer-column">
+      <h3 class="footer-column-title">Contact</h3>
+      <div class="footer-links"><a href="mailto:hello@jamesadams.com" class="footer-link">hello@jamesadams.com</a> <a href="tel:+1234567890" class="footer-link">+1 (234) 567-890</a> <a href="#" class="footer-link">San Francisco, CA</a>
+      </div>
+     </div>
+    </div>
+    <div class="footer-bottom">
+     <p class="footer-copyright">© 2024 James Adams. All rights reserved.</p>
+     <div class="footer-links-bottom"><a href="#" class="footer-link-bottom">Privacy Policy</a> <a href="#" class="footer-link-bottom">Terms of Service</a> <a href="#" class="footer-link-bottom">Cookies</a>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      background_color: '#2B2D3A',
+      surface_color: '#353849',
+      text_color: '#FFFFFF',
+      secondary_text_color: '#B5B8CC',
+      accent_color: '#F4C430',
+      hero_greeting: "I'm",
+      hero_name: 'James Adams',
+      hero_description: 'Creative designer & developer specializing in building exceptional digital experiences. Passionate about crafting beautiful, functional interfaces that users love.',
+      about_heading: 'Crafting Digital Experiences with Passion',
+      about_description: "With over a decade of experience in design and development, I've helped brands and businesses create meaningful digital experiences. My approach combines aesthetic excellence with functional precision, ensuring every project exceeds expectations.",
+      services_heading: 'What Can I Do For Your Needs',
+      services_description: 'Delivering comprehensive digital solutions from concept to launch, combining creativity with technical expertise to exceed expectations.'
+    };
+
+    async function onConfigChange(config) {
+      document.body.style.background = config.background_color || defaultConfig.background_color;
+      
+      const navElement = document.querySelector('nav');
+      if (navElement) {
+        navElement.style.background = config.background_color || defaultConfig.background_color;
+      }
+
+      const heroGreeting = document.getElementById('hero-greeting');
+      if (heroGreeting) {
+        heroGreeting.textContent = config.hero_greeting || defaultConfig.hero_greeting;
+        heroGreeting.style.color = config.secondary_text_color || defaultConfig.secondary_text_color;
+      }
+
+      const heroName = document.getElementById('hero-name');
+      if (heroName) {
+        heroName.textContent = config.hero_name || defaultConfig.hero_name;
+        heroName.style.color = config.text_color || defaultConfig.text_color;
+      }
+
+      const heroDescription = document.getElementById('hero-description');
+      if (heroDescription) {
+        heroDescription.textContent = config.hero_description || defaultConfig.hero_description;
+        heroDescription.style.color = config.secondary_text_color || defaultConfig.secondary_text_color;
+      }
+
+      const servicesHeading = document.getElementById('services-heading');
+      if (servicesHeading) {
+        servicesHeading.textContent = config.services_heading || defaultConfig.services_heading;
+        servicesHeading.style.color = config.text_color || defaultConfig.text_color;
+      }
+
+      const servicesDescription = document.getElementById('services-description');
+      if (servicesDescription) {
+        servicesDescription.textContent = config.services_description || defaultConfig.services_description;
+        servicesDescription.style.color = config.secondary_text_color || defaultConfig.secondary_text_color;
+      }
+
+      const aboutHeading = document.getElementById('about-heading');
+      if (aboutHeading) {
+        aboutHeading.textContent = config.about_heading || defaultConfig.about_heading;
+        aboutHeading.style.color = config.text_color || defaultConfig.text_color;
+      }
+
+      const aboutDescription = document.getElementById('about-description');
+      if (aboutDescription) {
+        aboutDescription.textContent = config.about_description || defaultConfig.about_description;
+        aboutDescription.style.color = config.secondary_text_color || defaultConfig.secondary_text_color;
+      }
+
+      const brands = document.querySelector('.brands');
+      if (brands) {
+        brands.style.background = config.surface_color || defaultConfig.surface_color;
+      }
+
+      const brandCards = document.querySelectorAll('.brand-card');
+      brandCards.forEach(card => {
+        card.style.background = config.background_color || defaultConfig.background_color;
+      });
+
+      const serviceCards = document.querySelectorAll('.service-card');
+      serviceCards.forEach(card => {
+        card.style.background = config.surface_color || defaultConfig.surface_color;
+      });
+
+      const accentElements = document.querySelectorAll('.logo-dot, .hero-line, .hero-services-link, .social-icon, .service-arrow, .stat-number.accent, .skill-icon, .about-cta, .footer-logo-dot');
+      accentElements.forEach(el => {
+        if (el.classList.contains('social-icon') || el.classList.contains('service-arrow') || el.classList.contains('skill-icon') || el.classList.contains('about-cta')) {
+          el.style.background = config.accent_color || defaultConfig.accent_color;
+        } else if (el.classList.contains('stat-number')) {
+          el.style.color = config.accent_color || defaultConfig.accent_color;
+        } else if (el.classList.contains('hero-services-link')) {
+          el.style.color = config.accent_color || defaultConfig.accent_color;
+        } else {
+          el.style.background = config.accent_color || defaultConfig.accent_color;
+        }
+      });
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (value) => {
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ surface_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.accent_color || defaultConfig.accent_color,
+            set: (value) => {
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ accent_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.secondary_text_color || defaultConfig.secondary_text_color,
+            set: (value) => {
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ secondary_text_color: value });
+              }
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['hero_greeting', config.hero_greeting || defaultConfig.hero_greeting],
+        ['hero_name', config.hero_name || defaultConfig.hero_name],
+        ['hero_description', config.hero_description || defaultConfig.hero_description],
+        ['about_heading', config.about_heading || defaultConfig.about_heading],
+        ['about_description', config.about_description || defaultConfig.about_description],
+        ['services_heading', config.services_heading || defaultConfig.services_heading],
+        ['services_description', config.services_description || defaultConfig.services_description]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9af6f85a043a34e9',t:'MTc2NTk4MDI3Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
